@@ -1,5 +1,13 @@
 #  AutoTrack – Sistema de Gestión de Taller Automotriz
 
+Integrantes
+-manriquez
+-gonzalez
+-zailema
+-arce
+-burgos
+-reyes
+
 1. Descripción del proyecto
 
 AutoTrack es un sistema web desarrollado para facilitar la administración y organización de un taller automotriz. Su objetivo es permitir el registro y control de clientes, vehículos, reparaciones y repuestos desde una sola plataforma.

@@ -95,6 +95,7 @@ Entre sus recursos se encuentran:
 - `/api/repuestos/`
 - `/api/detalles-repuestos/`
 - `/api/movimientos/`
+
 La API utiliza autenticacion mediante tokens y autenticacion por sesion.
 
 ## Instalacion y ejecucion

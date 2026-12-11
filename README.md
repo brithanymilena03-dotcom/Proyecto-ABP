@@ -1,4 +1,5 @@
-#  AutoTrack – Sistema de Gestión de Taller Automotriz
+# AutoTrack
+### Sistema de gestión y administración de talleres automotrices
 
 Integrantes
 -Manriquez
@@ -7,9 +8,6 @@ Integrantes
 -Arce
 -Burgos
 -Reyes
-
-# AutoTrack
-### Sistema de gestión y administración de talleres automotrices
 
 ## Descripción del proyecto
 AutoTrack es un sistema web desarrollado con Django que permite gestionar y organizar las actividades principales de un taller automotriz. 

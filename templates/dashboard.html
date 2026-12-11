@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block title %}Panel principal | AutoTrack{% endblock %}
+{% block content %}
+
+<h3 class="fw-bold mb-1">Panel principal</h3>
+<p class="text-muted mb-4">Resumen general del taller automotriz.</p>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card-custom">
+            <p class="text-muted mb-2">Clientes registrados</p>
+            <div class="stat-number">{{ total_clientes }}</div>
+            <small>Base de clientes</small>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card-custom">
+            <p class="text-muted mb-2">Vehículos registrados</p>
+            <div class="stat-number">{{ total_vehiculos }}</div>
+            <small>Vehículos del taller</small>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card-custom">
+            <p class="text-muted mb-2">Órdenes de trabajo</p>
+            <div class="stat-number">{{ total_ordenes }}</div>
+            <small>Órdenes registradas</small>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card-custom">
+            <p class="text-muted mb-2">Mecánicos</p>
+            <div class="stat-number">{{ total_mecanicos }}</div>
+            <small>Personal registrado</small>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card-custom">
+            <p class="text-muted mb-2">Repuestos</p>
+            <div class="stat-number">{{ total_repuestos }}</div>
+            <small>Productos registrados</small>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card-custom">
+            <p class="text-muted mb-2">Órdenes pendientes</p>
+            <div class="stat-number text-warning">
+                {{ ordenes_pendientes }}
+            </div>
+            <small>Trabajos por iniciar</small>
+        </div>
+    </div>
+</div>
+
+<div class="content-box mt-4">
+    <h5 class="fw-bold">Bienvenido a AutoTrack</h5>
+    <p class="text-muted">
+        Administra clientes, vehículos, servicios, reparaciones
+        y repuestos desde una sola plataforma.
+    </p>
+
+    <a href="{% url 'taller:registrar_orden' %}"
+       class="btn btn-orange">
+       + Nueva orden de trabajo
+    </a>
+</div>
+
+{% endblock %}

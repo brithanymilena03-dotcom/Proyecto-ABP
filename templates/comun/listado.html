@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}{{ titulo }} | AutoTrack{% endblock %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h3 class="fw-bold">{{ titulo }}</h3>
+        <p class="text-muted mb-0">{{ descripcion }}</p>
+    </div>
+
+    <a href="{% url enlace_crear %}" class="btn btn-orange">
+        + Nuevo registro
+    </a>
+</div>
+
+<div class="content-box">
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    {% for columna in columnas %}
+                        <th>{{ columna }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for fila in filas %}
+                    <tr>
+                        {% for valor in fila %}
+                            <td>{{ valor }}</td>
+                        {% endfor %}
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="10" class="text-center text-muted">
+                            No existen registros todavía.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

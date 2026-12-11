@@ -1,5 +1,5 @@
 ﻿# AutoTrack
-### Sistema de gesti├│n y administraci├│n de talleres automotrices
+### Sistema de gestion y administracion de talleres automotrices
 
 Integrantes
 -Manriquez
@@ -9,24 +9,24 @@ Integrantes
 -Burgos
 -Reyes
 
-## Descripci├│n del proyecto
+## Descripcion del proyecto
 AutoTrack es un sistema web desarrollado con Django que permite gestionar y organizar las actividades principales de un taller automotriz. 
-Su prop├│sito es facilitar el registro y control de clientes, veh├¡culos, mec├ínicos, servicios, ├│rdenes de trabajo y repuestos, manteniendo 
-la informaci├│n organizada en una sola plataforma.
-El sistema busca mejorar la administraci├│n del taller, reducir el manejo manual de informaci├│n y facilitar el seguimiento de los trabajos 
-realizados a cada veh├¡culo.
+Su proposito es facilitar el registro y control de clientes, vehiculos, mecanicos, servicios, ordenes de trabajo y repuestos, manteniendo 
+la informacion organizada en una sola plataforma.
+El sistema busca mejorar la administracion del taller, reducir el manejo manual de informacion y facilitar el seguimiento de los trabajos 
+realizados a cada vehiculo.
 
-## Problem├ítica
-En algunos talleres automotrices, la informaci├│n de los clientes, veh├¡culos, servicios y repuestos se administra de manera manual 
-o desorganizada. Esto puede ocasionar p├®rdida de informaci├│n, dificultades para consultar registros y problemas al controlar las 
-├│rdenes de trabajo y el inventario.
-AutoTrack surge como una alternativa tecnol├│gica para centralizar estos procesos y facilitar la administraci├│n del taller.
+## Problematica
+En algunos talleres automotrices, la informacion de los clientes, vehiculos, servicios y repuestos se administra de manera manual 
+o desorganizada. Esto puede ocasionar perdida de informacion, dificultades para consultar registros y problemas al controlar las 
+ordenes de trabajo y el inventario.
+AutoTrack surge como una alternativa tecnologica para centralizar estos procesos y facilitar la administracion del taller.
 
 ## Objetivo general
-Desarrollar un sistema web utilizando Django que permita administrar de manera organizada la informaci├│n y los procesos 
+Desarrollar un sistema web utilizando Django que permita administrar de manera organizada la informacion y los procesos 
 de un taller automotriz mediante una plataforma centralizada.
 
-## Tecnolog├¡as utilizadas
+## Tecnologias utilizadas
 - Python 3.14.
 - Django 6.1.
 - Django REST Framework.
@@ -36,25 +36,25 @@ de un taller automotriz mediante una plataforma centralizada.
 - Git y GitHub.
 
 ## Aplicaciones del sistema
-El proyecto est├í organizado en las siguientes aplicaciones:
-- **Clientes:** permite registrar y administrar clientes y sus veh├¡culos.
-- **Taller:** permite gestionar mec├ínicos, servicios y ├│rdenes de trabajo.
+El proyecto esta organizado en las siguientes aplicaciones:
+- **Clientes:** permite registrar y administrar clientes y sus vehiculos.
+- **Taller:** permite gestionar mecanicos, servicios y ordenes de trabajo.
 - **Inventario:** permite administrar repuestos, detalles de repuestos y movimientos de inventario.
 - **API:** proporciona acceso a los recursos del sistema mediante una API REST.
 
 ## Funcionalidades principales
 1. Registro y consulta de clientes.
-2. Registro y administraci├│n de veh├¡culos asociados a sus propietarios.
-3. Gesti├│n de mec├ínicos y sus especialidades.
+2. Registro y administracion de vehiculos asociados a sus propietarios.
+3. Gestion de mecanicos y sus especialidades.
 4. Registro de servicios y sus respectivos precios.
-5. Creaci├│n y seguimiento de ├│rdenes de trabajo.
-6. Administraci├│n de repuestos y control de existencias.
+5. Creacion y seguimiento de ordenes de trabajo.
+6. Administracion de repuestos y control de existencias.
 7. Registro de entradas y salidas de inventario.
 8. Panel principal con indicadores generales del taller.
-9. API REST con serializadores y autenticaci├│n.
+9. API REST con serializadores y autenticacion.
 
 ## Arquitectura cliente-servidor
-AutoTrack utiliza una arquitectura cliente-servidor. El usuario interact├║a con el sistema desde el navegador, 
+AutoTrack utiliza una arquitectura cliente-servidor. El usuario interactua con el sistema desde el navegador, 
 mientras que Django procesa las solicitudes, consulta la base de datos y devuelve las respuestas correspondientes.
 ```mermaid
 flowchart LR
@@ -67,7 +67,7 @@ flowchart LR
 ```
 
 ## Arquitectura MVT de Django
-El proyecto utiliza el patr├│n Modelo-Vista-Plantilla (MVT) de Django:
+El proyecto utiliza el patron Modelo-Vista-Plantilla (MVT) de Django:
 ```mermaid
 flowchart TD
     A[Solicitud del usuario] --> B[URL]
@@ -79,9 +79,9 @@ flowchart TD
     C --> F[Plantilla HTML]
     F --> G[Respuesta al usuario]
 ```
-- **Modelo:** administra los datos y su relaci├│n con la base de datos.
-- **Vista:** procesa las solicitudes y determina la informaci├│n que se mostrar├í.
-- **Plantilla:** presenta la informaci├│n mediante p├íginas HTML.
+- **Modelo:** administra los datos y su relacion con la base de datos.
+- **Vista:** procesa las solicitudes y determina la informacion que se mostrara.
+- **Plantilla:** presenta la informacion mediante paginas HTML.
 
 ## API REST
 
@@ -95,9 +95,9 @@ Entre sus recursos se encuentran:
 - `/api/repuestos/`
 - `/api/detalles-repuestos/`
 - `/api/movimientos/`
-La API utiliza autenticaci├│n mediante tokens y autenticaci├│n por sesi├│n.
+La API utiliza autenticacion mediante tokens y autenticacion por sesion.
 
-## Instalaci├│n y ejecuci├│n
+## Instalacion y ejecucion
 1. Clonar el repositorio:
 ```bash
 git clone URL_DEL_REPOSITORIO
@@ -140,14 +140,14 @@ http://127.0.0.1:8000/
 
 ## Pruebas y validaciones
 Se realizaron comprobaciones del sistema mediante:
-- Verificaci├│n de configuraci├│n con `python manage.py check`.
-- Comprobaci├│n de migraciones.
+- Verificacion de configuracion con `python manage.py check`.
+- Comprobacion de migraciones.
 - Pruebas automatizadas de modelos y relaciones.
-- Validaci├│n del registro de informaci├│n.
+- Validacion del registro de informacion.
 - Pruebas de los endpoints de la API.
 El proyecto cuenta con **12 pruebas automatizadas aprobadas**.
 
-## Conclusi├│n
+## Conclusion
 AutoTrack permite organizar y centralizar las actividades de un taller automotriz mediante herramientas de desarrollo web. 
-Su implementaci├│n facilita la administraci├│n de clientes, veh├¡culos, ├│rdenes de trabajo e inventario, aplicando los 
+Su implementacion facilita la administracion de clientes, vehiculos, ordenes de trabajo e inventario, aplicando los 
 conocimientos adquiridos sobre Django, bases de datos, arquitectura MVT y servicios API REST.

@@ -1,65 +1,155 @@
 #  AutoTrack – Sistema de Gestión de Taller Automotriz
 
 Integrantes
--manriquez
--gonzalez
--zailema
--arce
--burgos
--reyes
+-Manriquez
+-Gonzalez
+-Zailema
+-Arce
+-Burgos
+-Reyes
 
-1. Descripción del proyecto
+# AutoTrack
+### Sistema de gestión y administración de talleres automotrices
 
-AutoTrack es un sistema web desarrollado para facilitar la administración y organización de un taller automotriz. Su objetivo es permitir el registro y control de clientes, vehículos, reparaciones y repuestos desde una sola plataforma.
+## Descripción del proyecto
+AutoTrack es un sistema web desarrollado con Django que permite gestionar y organizar las actividades principales de un taller automotriz. 
+Su propósito es facilitar el registro y control de clientes, vehículos, mecánicos, servicios, órdenes de trabajo y repuestos, manteniendo 
+la información organizada en una sola plataforma.
+El sistema busca mejorar la administración del taller, reducir el manejo manual de información y facilitar el seguimiento de los trabajos 
+realizados a cada vehículo.
 
-Este proyecto busca solucionar los problemas que presentan algunos talleres al llevar sus registros manualmente, como la pérdida de información, la desorganización de los datos y la dificultad para consultar el historial de mantenimiento de cada vehículo.
+## Problemática
+En algunos talleres automotrices, la información de los clientes, vehículos, servicios y repuestos se administra de manera manual 
+o desorganizada. Esto puede ocasionar pérdida de información, dificultades para consultar registros y problemas al controlar las 
+órdenes de trabajo y el inventario.
+AutoTrack surge como una alternativa tecnológica para centralizar estos procesos y facilitar la administración del taller.
 
-Mediante AutoTrack, el personal del taller podrá gestionar las reparaciones, consultar los trabajos pendientes y mantener un mejor control de los servicios realizados.
+## Objetivo general
+Desarrollar un sistema web utilizando Django que permita administrar de manera organizada la información y los procesos 
+de un taller automotriz mediante una plataforma centralizada.
 
-2. Características claves del sitio
-El sistema contará con las siguientes funcionalidades principales:
+## Tecnologías utilizadas
+- Python 3.14.
+- Django 6.1.
+- Django REST Framework.
+- SQLite.
+- HTML.
+- CSS.
+- Git y GitHub.
 
-Registro de clientes: permite guardar y consultar la información de los clientes del taller.
-Registro de vehículos: permite almacenar datos como placa, marca, modelo y año del vehículo.
-Historial de mantenimiento: guarda los servicios y reparaciones que se han realizado a cada vehículo.
-Órdenes de trabajo: permite registrar las reparaciones solicitadas y los trabajos que debe realizar el mecánico.
-Registro de repuestos: facilita el control de los repuestos disponibles y utilizados en las reparaciones.
-Seguimiento de reparaciones: permite conocer el estado de cada trabajo, por ejemplo: pendiente, en proceso o finalizado.
+## Aplicaciones del sistema
+El proyecto está organizado en las siguientes aplicaciones:
+- **Clientes:** permite registrar y administrar clientes y sus vehículos.
+- **Taller:** permite gestionar mecánicos, servicios y órdenes de trabajo.
+- **Inventario:** permite administrar repuestos, detalles de repuestos y movimientos de inventario.
+- **API:** proporciona acceso a los recursos del sistema mediante una API REST.
 
-3. Diagrama de arquitectura cliente-servidor
-AutoTrack utiliza una arquitectura cliente-servidor. El navegador funciona como cliente, Django se encarga de procesar las solicitudes y la base de datos almacena la información del sistema.
+## Funcionalidades principales
+1. Registro y consulta de clientes.
+2. Registro y administración de vehículos asociados a sus propietarios.
+3. Gestión de mecánicos y sus especialidades.
+4. Registro de servicios y sus respectivos precios.
+5. Creación y seguimiento de órdenes de trabajo.
+6. Administración de repuestos y control de existencias.
+7. Registro de entradas y salidas de inventario.
+8. Panel principal con indicadores generales del taller.
+9. API REST con serializadores y autenticación.
 
-Explicación del funcionamiento:
+## Arquitectura cliente-servidor
+AutoTrack utiliza una arquitectura cliente-servidor. El usuario interactúa con el sistema desde el navegador, 
+mientras que Django procesa las solicitudes, consulta la base de datos y devuelve las respuestas correspondientes.
+```mermaid
+flowchart LR
+    A[Usuario] --> B[Navegador web]
+    B --> C[Servidor Django]
+    C --> D[Base de datos SQLite]
+    D --> C
+    C --> B
+    B --> A
+```
 
-El usuario ingresa al sistema desde un navegador web.
-El navegador envía una solicitud al servidor Django.
-Django procesa la solicitud y consulta la base de datos cuando es necesario.
-La base de datos devuelve la información solicitada.
-Django prepara la respuesta y la envía al navegador para que el usuario pueda visualizarla.
-4. Diagrama del patrón MVT (Model-View-Template)
-Django utiliza el patrón MVT (Modelo, Vista y Plantilla), que permite organizar el código del proyecto y separar las funciones de cada parte.
+## Arquitectura MVT de Django
+El proyecto utiliza el patrón Modelo-Vista-Plantilla (MVT) de Django:
+```mermaid
+flowchart TD
+    A[Solicitud del usuario] --> B[URL]
+    B --> C[Vista]
+    C --> D[Modelo]
+    D --> E[Base de datos]
+    E --> D
+    D --> C
+    C --> F[Plantilla HTML]
+    F --> G[Respuesta al usuario]
+```
+- **Modelo:** administra los datos y su relación con la base de datos.
+- **Vista:** procesa las solicitudes y determina la información que se mostrará.
+- **Plantilla:** presenta la información mediante páginas HTML.
 
-Explicación de los componentes:
+## API REST
 
-Model (Modelo): se encarga de definir y gestionar los datos del sistema, como clientes, vehículos, reparaciones y repuestos. También permite interactuar con la base de datos.
-View (Vista): recibe las solicitudes del usuario, procesa la información y coordina la comunicación entre el modelo y la plantilla.
-Template (Plantilla): contiene la estructura visual de las páginas que se muestran al usuario, como formularios, tablas y paneles de información.
-Flujo de una petición:
+El sistema incluye una API desarrollada con Django REST Framework para consultar y administrar los recursos mediante endpoints.
+Entre sus recursos se encuentran:
+- `/api/clientes/`
+- `/api/vehiculos/`
+- `/api/mecanicos/`
+- `/api/servicios/`
+- `/api/ordenes/`
+- `/api/repuestos/`
+- `/api/detalles-repuestos/`
+- `/api/movimientos/`
+La API utiliza autenticación mediante tokens y autenticación por sesión.
 
-El usuario realiza una acción, como consultar un vehículo.
-El navegador envía la solicitud a Django.
-La vista recibe y procesa la solicitud.
-El modelo consulta la información en la base de datos.
-Los datos regresan a la vista.
-La vista envía los datos a la plantilla.
-La plantilla genera la página HTML.
-El navegador muestra el resultado al usuario.
-5. Tecnologías utilizadas
-Python: lenguaje de programación utilizado para desarrollar la lógica del sistema.
-Django: framework utilizado para crear la aplicación web.
-HTML: permite estructurar las páginas del sitio.
-CSS: permite diseñar y dar estilo a la interfaz.
-JavaScript: permite agregar interactividad.
-Base de datos: permite almacenar y organizar la información del taller.
-6. Objetivo del proyecto
-Desarrollar un sistema web que permita administrar de manera organizada las actividades de un taller automotriz, facilitando el registro de clientes y vehículos, el control de repuestos y el seguimiento de las reparaciones.
+## Instalación y ejecución
+1. Clonar el repositorio:
+```bash
+git clone URL_DEL_REPOSITORIO
+```
+
+2. Ingresar a la carpeta del proyecto:
+```bash
+cd AutoTrack
+```
+
+3. Crear y activar un entorno virtual:
+```bash
+python -m venv .venv
+```
+
+En Windows:
+```powershell
+.venv\Scripts\activate
+```
+
+4. Instalar Django y las dependencias necesarias:
+```bash
+pip install django djangorestframework
+```
+
+5. Aplicar las migraciones:
+```bash
+python manage.py migrate
+```
+
+6. Iniciar el servidor:
+```bash
+python manage.py runserver
+```
+
+7. Abrir en el navegador:
+```text
+http://127.0.0.1:8000/
+```
+
+## Pruebas y validaciones
+Se realizaron comprobaciones del sistema mediante:
+- Verificación de configuración con `python manage.py check`.
+- Comprobación de migraciones.
+- Pruebas automatizadas de modelos y relaciones.
+- Validación del registro de información.
+- Pruebas de los endpoints de la API.
+El proyecto cuenta con **12 pruebas automatizadas aprobadas**.
+
+## Conclusión
+AutoTrack permite organizar y centralizar las actividades de un taller automotriz mediante herramientas de desarrollo web. 
+Su implementación facilita la administración de clientes, vehículos, órdenes de trabajo e inventario, aplicando los 
+conocimientos adquiridos sobre Django, bases de datos, arquitectura MVT y servicios API REST.
